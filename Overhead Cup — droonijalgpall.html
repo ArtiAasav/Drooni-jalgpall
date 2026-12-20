@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<title>Overhead Cup — droonijalgpall</title>
+<meta name="claude:search" content="Droonijalgpalli turniiri veebileht neoonrohelises tumehallis toonis. Avalehel lendab droon üle plaaditud seina ja süütab plaate ning marsruut joonistub tabeli ringide kaudu. Eraldi lehed: otseülekanne, kaheteistkümne meeskonna tabel (neli parimat alustavad veerandfinaalist) ja registreerimisvorm.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&family=Archivo:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#14161a;--grout:#06070a;--bisque:#2b2f36;--glaze:#39ff6a;--glaze-hi:#d6ffe0;--glaze-lo:#05a846;--ink:#e6f5ec;--mute:#8da398;--panel:#1b1e24;--glow:rgba(57,255,106,.5);--ease:cubic-bezier(.16,1,.3,1);
+ box-sizing:border-box;color-scheme:dark}
+html,body{background:var(--ground);overflow-x:clip}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.st{font-family:"Big Shoulders Stencil Display",Impact,"Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.01em}
+.mono{font:500 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.glaze{background:linear-gradient(172deg,var(--glaze-hi) 0,var(--glaze) 26%,var(--glaze) 58%,var(--glaze-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(57,255,106,.35))}
+a{color:inherit}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) clamp(14px,4vw,44px) 22px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(var(--ground) 30%,transparent)}
+.nav b{font-size:24px;color:var(--glaze);text-decoration:none}
+.nav div{display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;transition:background .2s}
+.nav a:hover{background:var(--bisque)}
+.nav a[aria-current]{box-shadow:inset 0 0 0 2px var(--glaze-lo)}
+.nav a.cta{background:var(--glaze);color:#03140a;font-weight:600}
+.view{display:none}.view.on{display:block}
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.wall{position:absolute;inset:0;display:grid;gap:3px;align-content:start}
+.wall i{display:block;aspect-ratio:1;border-radius:4px;background:var(--bisque);background-image:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.4px);background-size:5px 5px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.wall i.g{background:linear-gradient(160deg,var(--glaze-hi),var(--glaze) 30%,var(--glaze-lo));box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -4px 7px rgba(0,70,20,.55),0 0 16px var(--glow)}
+.rider{position:absolute;left:0;top:0;width:150px;margin:-75px 0 0 -75px;will-change:transform;filter:drop-shadow(0 0 14px rgba(57,255,106,.6))}
+.rider svg{width:100%;display:block;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.front{position:absolute;left:clamp(14px,3.5vw,44px);bottom:clamp(20px,6vh,56px);right:14px;will-change:transform,opacity}
+.front h1{margin:0;font-size:clamp(84px,24vw,400px);filter:drop-shadow(0 6px 0 var(--grout)) drop-shadow(0 0 24px rgba(57,255,106,.4))}
+.front h1 span{display:block;font-size:.62em}
+.front p{max-width:30ch;margin:18px 0 0;font-size:18px;text-shadow:0 1px 10px #000}
+.read{position:absolute;right:clamp(14px,4vw,44px);bottom:clamp(20px,6vh,56px);color:var(--mute);text-align:right}
+.read b{display:block;color:var(--glaze);font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.hint{position:absolute;left:50%;top:calc(100svh - 50px);color:var(--mute);transform:translateX(-50%)}
+.btn{font:600 16px Archivo,sans-serif;padding:13px 24px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;color:#03140a;background:linear-gradient(165deg,var(--glaze-hi) 0,var(--glaze) 32%,var(--glaze-lo) 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),0 0 18px var(--glow)}
+.path{background:var(--ground)}
+.path .pin{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:0 clamp(14px,4vw,44px)}
+.path h2,.s h2{margin:0;font-size:clamp(48px,9vw,120px)}
+.path svg{width:100%;height:auto;max-height:52svh;display:block;margin:8px 0}
+.path .step{min-height:96px;max-width:52ch}
+.path .step h3{margin:0 0 4px;font-size:32px}
+.path .step p{margin:0;color:var(--mute)}
+.tick{display:flex;gap:6px;margin-top:12px}.tick i{width:34px;height:4px;border-radius:2px;background:var(--bisque)}.tick i.on{background:var(--glaze);box-shadow:0 0 10px var(--glow)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:clamp(40px,8vw,90px) clamp(14px,4vw,44px)}
+.card{display:block;text-decoration:none;padding:28px;border-radius:28px;background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);min-height:220px;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card h3{margin:36px 0 8px;font-size:52px}.card p{margin:0;color:var(--mute)}
+section.s{padding:clamp(100px,14vw,150px) clamp(14px,4vw,44px) clamp(48px,8vw,90px);min-height:100svh}
+.lead{max-width:58ch;color:var(--mute);margin:14px 0 30px;font-size:17px}
+.stagebox{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px;align-items:start}
+.screen{background:var(--grout);border-radius:8px;padding:10px;box-shadow:inset 0 0 0 2px rgba(57,255,106,.45),0 0 28px rgba(57,255,106,.15)}
+.screen canvas{width:100%;height:auto;display:block;border-radius:4px;background:#0d0f12}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 6px 10px}
+.bar b{font-size:clamp(24px,3.6vw,40px)}
+.bar .sc{font-size:clamp(36px,6vw,64px);color:var(--glaze);text-shadow:0 0 14px var(--glow)}
+.cap{margin:8px 6px 2px;color:var(--mute);font-size:13px}
+.ml-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto}
+.ml-list button{font:600 14px Archivo,sans-serif;text-align:left;padding:9px 12px;border:0;border-radius:5px;background:var(--bisque);color:var(--ink);cursor:pointer;flex:none}
+.ml-list button small{display:block;font-weight:400;opacity:.75}
+.ml-list button[aria-pressed=true]{background:linear-gradient(165deg,var(--glaze-hi),var(--glaze) 30%,var(--glaze-lo));color:#03140a;box-shadow:0 0 14px var(--glow)}
+.scroll{overflow-x:auto;padding:6px 4px 18px}
+.tree{display:flex;min-width:max-content}
+.node{display:flex;align-items:center}
+.kids{display:flex;flex-direction:column;padding-right:30px;position:relative}
+.kids>.node{position:relative;padding:10px 0}
+.kids>.node::after{content:"";position:absolute;right:-15px;top:50%;width:15px;border-top:4px solid var(--glaze-lo)}
+.kids::after{content:"";position:absolute;right:15px;top:25%;bottom:25%;border-left:4px solid var(--glaze-lo)}
+.kids::before{content:"";position:absolute;right:0;top:50%;width:15px;border-top:4px solid var(--glaze-lo)}
+.kids.one::after,.kids.one::before{display:none}
+.kids.one>.node::after{right:-30px;width:30px}
+.match{width:216px}
+.ml{display:block;font:800 15px "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.08em;color:var(--mute);margin:0 0 2px 2px;text-transform:uppercase}
+.tm{display:block;width:100%;height:42px;margin:3px 0;padding:0 14px;text-align:left;font:600 15px Archivo,sans-serif;color:var(--ink);border:0;border-radius:5px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background-color:var(--bisque);background-image:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.4px);background-size:5px 5px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.tm:disabled{cursor:default;opacity:.55}
+.tm.won{background:linear-gradient(165deg,var(--glaze-hi) 0,var(--glaze) 28%,var(--glaze-lo) 100%);color:#03140a;box-shadow:inset 0 2px 1px rgba(255,255,255,.6),0 0 16px var(--glow)}
+.tm.lost{opacity:.38;text-decoration:line-through}
+.bronze{margin-top:26px;display:flex;justify-content:flex-end}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--mute);font-size:14px}
+.champ{margin:0 0 18px;font-size:clamp(34px,6vw,72px);min-height:1em}
+.tools button{font:600 14px Archivo;border:0;background:var(--bisque);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px}
+label{display:block;font:800 16px "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+input,select{width:100%;height:48px;margin-top:4px;padding:0 14px;font:400 16px Archivo,sans-serif;color:var(--ink);background:var(--bisque);border:0;border-radius:8px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.4)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--glaze);outline-offset:2px}
+.full{grid-column:1/-1}
+#msg{min-height:1.5em;margin:14px 0 0;max-width:720px}
+footer{padding:28px clamp(14px,4vw,44px);background:var(--grout);color:var(--mute);font-size:14px}
+.js .rv{opacity:0;transform:translateY(26px)}.js .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media(max-width:760px){.stagebox,.cards{grid-template-columns:1fr}.ml-list{flex-direction:row;flex-wrap:wrap;max-height:230px}.ml-list button{flex:1 1 40%}form{grid-template-columns:1fr}.tm,.match{width:176px}.nav a{padding:8px}.nav b{font-size:20px}.rider{width:100px;margin:-50px 0 0 -50px}}
+@media(prefers-reduced-motion:reduce){.rider svg{animation:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="st" style="font-size:24px;color:var(--glaze);text-decoration:none" href="#avaleht">Overhead Cup</a>
+ <div><a href="#vaata" data-r="vaata">Vaata</a><a href="#tabel" data-r="tabel">Tabel</a><a class="cta" href="#registreeru" data-r="registreeru">Registreeru</a></div></nav>
+
+<main>
+<div class="view" data-v="avaleht">
+  <section class="stage" id="hero" style="height:320svh"><div class="pin">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="rider" id="rider" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="#7dffa8" stroke-width="3" stroke-linecap="round"><circle cx="100" cy="100" r="96"/><ellipse cx="100" cy="100" rx="96" ry="34"/><ellipse cx="100" cy="100" rx="96" ry="34" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="96" ry="34" transform="rotate(120 100 100)"/><g stroke="#39ff6a" stroke-width="6"><path d="M78 78l44 44M122 78l-44 44"/><circle cx="78" cy="78" r="9"/><circle cx="122" cy="78" r="9"/><circle cx="78" cy="122" r="9"/><circle cx="122" cy="122" r="9"/></g></svg></div>
+    <div class="front" id="front"><h1 class="st glaze">Overhead<span>Cup</span></h1>
+      <p>Droonijalgpall. Viis pilooti meeskonnas, iga droon oma puuris, üks pall ja ring kummaski otsas.</p></div>
+    <div class="read mono">Süüdatud plaate<b id="lit">000</b></div>
+    <div class="hint mono">Keri alla</div>
+  </div></section>
+
+  <section class="stage path" id="route" style="height:380svh" aria-labelledby="rt"><div class="pin">
+    <p class="mono" style="color:var(--glaze);margin:0 0 10px">Tee finaali · mänge <span id="mc" style="font-variant-numeric:tabular-nums">0</span> / 12</p>
+    <h2 id="rt" class="st glaze">Neli ringi, üks joon</h2>
+    <svg viewBox="0 0 1200 420" role="img" aria-label="Marsruut esimesest ringist finaalini, joonistatud neljas lõigus.">
+      <g fill="none" stroke="#e6f5ec" stroke-opacity=".12" stroke-width="2" stroke-dasharray="3 7"><path d="M40 350C140 270 240 400 330 300S520 230 620 250 760 150 880 170 1030 80 1160 70"/></g>
+      <g id="legs" fill="none" stroke="#39ff6a" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(57,255,106,.7))">
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M40 350C140 270 240 400 330 300"/>
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M330 300S520 230 620 250"/>
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M620 250S760 150 880 170"/>
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M880 170S1030 80 1160 70"/></g>
+      <g id="nodes" fill="#2b2f36" stroke="#39ff6a" stroke-width="3"><circle cx="330" cy="300" r="12"/><circle cx="620" cy="250" r="12"/><circle cx="880" cy="170" r="12"/><circle cx="1160" cy="70" r="14"/></g>
+      <g id="rd"><circle r="16" fill="#39ff6a" opacity=".3"/><circle r="6" fill="#fff"/></g>
+    </svg>
+    <div class="step" aria-live="polite"><h3 class="st" id="stt"></h3><p id="stb"></p></div>
+    <div class="tick" id="tick"><i></i><i></i><i></i><i></i></div>
+  </div></section>
+
+  <div class="cards">
+    <a class="card rv" href="#vaata"><span class="mono" style="color:var(--glaze)">01</span><h3 class="st">Vaata</h3><p>Väljak ülalt ja mängude loend.</p></a>
+    <a class="card rv" href="#tabel"><span class="mono" style="color:var(--glaze)">02</span><h3 class="st">Tabel</h3><p>Kaksteist meeskonda, neli saavad esimese ringi vabaks.</p></a>
+    <a class="card rv" href="#registreeru"><span class="mono" style="color:var(--glaze)">03</span><h3 class="st">Registreeru</h3><p>Üks vorm meeskonna kohta.</p></a>
+  </div>
+</div>
+
+<div class="view" data-v="vaata"><section class="s">
+  <h2 class="st glaze rv">Vaata</h2>
+  <p class="lead rv">Vali loendist mäng. Treeningülekanne kordub, kuni otseülekanne üles pannakse.</p>
+  <div class="stagebox rv">
+    <div class="screen">
+      <div class="bar"><b class="st" id="nA">—</b><span class="st sc" id="score">0 : 0</span><b class="st" id="nB" style="text-align:right">—</b></div>
+      <canvas id="field" width="900" height="460" aria-label="Droonijalgpalli väljak ülalt vaadatuna"></canvas>
+      <p class="cap" id="cap">Treeningülekanne</p>
+    </div>
+    <div class="ml-list" id="mlist" role="group" aria-label="Mängud"></div>
+  </div>
+</section></div>
+
+<div class="view" data-v="tabel"><section class="s" style="background:var(--panel)">
+  <h2 class="st glaze rv">Tabel</h2>
+  <p class="lead rv">Kaksteist meeskonda, kaotaja langeb välja. Neli parimat paigutatud meeskonda alustavad alles veerandfinaalist, ülejäänud kaheksa mängivad selleks esimeses ringis. Poolfinaalide kaotajad lendavad veel ühe korra kolmanda koha pärast. Puuduta meeskonda, et teda võitjaks kuulutada; järgmised ringid täituvad ise.</p>
+  <p class="champ st" id="champ"></p>
+  <div class="scroll"><div class="tree" id="tree"></div><div class="bronze"><div class="match" data-id="b"></div></div></div>
+  <div class="tools"><button id="reset" type="button">Tühjenda tulemused</button><span>Meeskondade nimed on kohatäited, number nime ees on paigutus.</span></div>
+</section></div>
+
+<div class="view" data-v="registreeru"><section class="s">
+  <h2 class="st glaze rv">Registreeru</h2>
+  <p class="lead rv">Üks vorm meeskonna kohta. Meeskonnas on viis pilooti, varupilooti võid lisada.</p>
+  <form id="reg" class="rv">
+    <label>Meeskonna nimi<input name="team" required maxlength="40" autocomplete="organization"></label>
+    <label>Linn<input name="city" required maxlength="40" autocomplete="address-level2"></label>
+    <label>Kapten<input name="captain" required maxlength="50" autocomplete="name"></label>
+    <label>E-post<input name="email" type="email" required maxlength="80" autocomplete="email"></label>
+    <label>Pilootide arv nimekirjas<select name="pilots"><option>5</option><option>6</option><option>7</option></select></label>
+    <label>Kas droonid on olemas?<select name="drones"><option>Jah, kõik</option><option>Mõned</option><option>Ei, vajame laenudroone</option></select></label>
+    <div class="full"><button class="btn" type="submit">Saada registreerumine</button></div>
+  </form>
+  <p id="msg" role="status"></p>
+</section></div>
+</main>
+<footer>Overhead Cup · droonijalgpall</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+document.documentElement.className+=" js";
+var clamp=function(v,a,b){return Math.min(b==null?1:b,Math.max(a==null?0:a,v))},range=function(v,a,b){return clamp((v-a)/(b-a))},ease=function(t){return 1-Math.pow(1-t,3)};
+
+/* one loop for the page */
+var lenis=null,subs=[],reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(window.Lenis&&!reduced){try{lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:.9})}catch(e){}}
+(function loop(t){if(lenis)lenis.raf(t);subs.forEach(function(f){f()});requestAnimationFrame(loop)})(0);
+function drive(sec,fn){var last=-1;subs.push(function(){if(!sec.offsetParent)return;var r=sec.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
+  var p=clamp(-r.top/Math.max(1,r.height-vh));if(Math.abs(p-last)<.00005)return;last=p;fn(p)})}
+
+/* routes: plain #name links */
+var TITLES={avaleht:"Overhead Cup — droonijalgpall",vaata:"Vaata · Overhead Cup",tabel:"Tabel · Overhead Cup",registreeru:"Registreeru · Overhead Cup"};
+function route(){
+  var h=location.hash.slice(1);if(!TITLES[h])h="avaleht";
+  $$(".view").forEach(function(v){v.classList.toggle("on",v.dataset.v===h)});
+  $$("[data-r]").forEach(function(a){if(a.dataset.r===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.title=TITLES[h];
+  if(lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0);
+  setTimeout(reveal,30);
+}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+function reveal(){$$(".rv:not(.in)").forEach(function(el){if(el.offsetParent)io.observe(el)})}
+addEventListener("hashchange",route);
+
+/* stage 1: the drone flies, the wall lights behind it */
+var wall=$("#wall"),rider=$("#rider"),lit=$("#lit"),cols=0,rows=0,pitch=0,tiles=[],litN=-1;
+function ty(c){return rows*(.3+Math.sin(c*.42)*.12+Math.cos(c*.13)*.05)}
+function build(){
+  wall.textContent="";tiles=[];litN=-1;cols=Math.ceil(innerWidth/62)+1;rows=Math.ceil(innerHeight/62)+1;
+  wall.style.gridTemplateColumns="repeat("+cols+",1fr)";
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var i=document.createElement("i");
+    i.style.transform="rotate("+((Math.random()-.5)*1.4).toFixed(2)+"deg)";i.style.filter="brightness("+(.9+Math.random()*.2).toFixed(2)+")";
+    wall.appendChild(i);if(Math.abs(r-ty(c))<.75)tiles.push({el:i,c:c})}
+  pitch=(wall.clientWidth+3)/cols;
+}
+build();var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(build,200)});
+var front=$("#front");
+// 0.00–0.90 drone crosses, trail glazes · 0.70–1.00 title lifts away
+drive($("#hero"),function(p){
+  var cf=range(p,0,.9)*cols,n=0;
+  tiles.forEach(function(t){var on=t.c<=cf;if(on)n++;t.el.className=on?"g":""});
+  if(n!==litN){litN=n;lit.textContent=("00"+n).slice(-3)}
+  rider.style.transform="translate3d("+(cf*pitch)+"px,"+((ty(cf)+.5)*pitch)+"px,0)";
+  var o=range(p,.7,1);front.style.opacity=String(1-o);front.style.transform="translate3d(0,"+(-o*14)+"vh,0)";
+});
+
+/* stage 2: the route inks itself */
+var STEPS=[["Esimene ring","Kaheksa meeskonda, neli mängu. Paigutus 5–12 lendab siin, et veerandfinaali pääseda."],["Veerandfinaal","Võitjad kohtuvad neljaga, kes alustasid siit: paigutus 1–4 jäi esimesest ringist vabaks."],["Poolfinaal","Neli meeskonda, kaks mängu. Võitjad lähevad finaali, kaotajad lendavad kolmanda koha pärast."],["Finaal","Üks ring ja üks pall. Siin selgub võitja."]];
+var legs=[].slice.call($$("#legs path")),nodes=[].slice.call($$("#nodes circle")),rd=$("#rd"),ticks=[].slice.call($$("#tick i")),cur=-1;
+drive($("#route"),function(p){
+  var u=range(p,.06,.92)*4,a=clamp(Math.floor(u),0,3),m=0,W=[4,4,2,2];
+  legs.forEach(function(l,i){var k=ease(clamp(u-i));l.style.strokeDashoffset=String(1-k);m+=W[i]*k;
+    nodes[i].style.fill=k>=.999?"#39ff6a":"#2b2f36";
+    if(i===a){var pt=l.getPointAtLength(l.getTotalLength()*k);rd.setAttribute("transform","translate("+pt.x+" "+pt.y+")")}});
+  $("#mc").textContent=Math.round(m);
+  if(a!==cur){cur=a;$("#stt").textContent=STEPS[a][0];$("#stb").textContent=STEPS[a][1];ticks.forEach(function(t,i){t.className=i<=a?"on":""})}
+});
+
+/* tournament data: seeds 1–4 skip round one */
+var T=["Tuulevaip","Rootorirebased","Puurilinnud","Ringilend","Kõrgvõrk","Udulennuk","Propellerikari","Pallivaht","Tiivajalg","Lendlaev","Õhukaru","Kuuluvaim"];
+var SRC={r1:[T[7],T[8]],r2:[T[4],T[11]],r3:[T[5],T[10]],r4:[T[6],T[9]],q1:[T[0],"w:r1"],q2:[T[3],"w:r2"],q3:[T[2],"w:r3"],q4:[T[1],"w:r4"],s1:["w:q1","w:q2"],s2:["w:q3","w:q4"],f:["w:s1","w:s2"],b:["l:s1","l:s2"]};
+var CH={f:["s1","s2"],s1:["q1","q2"],s2:["q3","q4"],q1:["r1"],q2:["r2"],q3:["r3"],q4:["r4"]};
+var LBL={r1:"Esimene ring 1",r2:"Esimene ring 2",r3:"Esimene ring 3",r4:"Esimene ring 4",q1:"Veerandfinaal 1",q2:"Veerandfinaal 2",q3:"Veerandfinaal 3",q4:"Veerandfinaal 4",s1:"Poolfinaal 1",s2:"Poolfinaal 2",f:"Finaal",b:"Kolmas koht"};
+var W={};
+function res(r){if(r.charAt(1)!==":")return r;var p=r.split(":"),pr=pair(p[1]),w=win(p[1]);if(!w)return null;return p[0]==="w"?w:(w===pr[0]?pr[1]:pr[0])}
+function pair(id){return SRC[id].map(res)}
+function win(id){var p=pair(id),w=W[id];return(w&&(w===p[0]||w===p[1]))?w:null}
+function nm(t){return t?((T.indexOf(t)+1)+". "+t):null}
+function nodeHTML(id){var k=CH[id];return '<div class="node">'+(k?'<div class="kids'+(k.length<2?' one':'')+'">'+k.map(nodeHTML).join('')+'</div>':'')+'<div class="match" data-id="'+id+'"></div></div>'}
+$("#tree").innerHTML=nodeHTML("f");
+function paint(){
+  $$(".match").forEach(function(el){
+    var id=el.dataset.id,p=pair(id),w=win(id);el.textContent="";
+    var l=document.createElement("span");l.className="ml";l.textContent=LBL[id];el.appendChild(l);
+    p.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="tm";
+      b.textContent=nm(t)||"Ootel";b.disabled=!p[0]||!p[1];if(w)b.className+=(t===w?" won":" lost");
+      b.onclick=function(){W[id]=(W[id]===t)?null:t;paint()};el.appendChild(b)});
+  });
+  var c=win("f"),th=win("b"),e=$("#champ");
+  e.textContent=c?("Võitja: "+c+(th?" · Kolmas koht: "+th:"")):"";e.className="champ st"+(c?" glaze":"");
+  list();
+}
+$("#reset").onclick=function(){W={};paint()};
+
+/* watch: match list + practice feed */
+var curM="r1",ml=$("#mlist");
+function list(){
+  ml.textContent="";
+  ["r1","r2","r3","r4","q1","q2","q3","q4","s1","s2","b","f"].forEach(function(id){
+    var p=pair(id),b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",id===curM);
+    b.textContent=LBL[id];var s=document.createElement("small");s.textContent=(p[0]||"Selgub")+" – "+(p[1]||"Selgub");b.appendChild(s);
+    b.onclick=function(){curM=id;list();pick()};ml.appendChild(b)});
+}
+var cv=$("#field"),cx=cv.getContext("2d"),Wd=900,Hd=460,D=[],ball,sc=[0,0],flash=0,raf;
+function pick(){var p=pair(curM);$("#nA").textContent=p[0]||"Selgub";$("#nB").textContent=p[1]||"Selgub";
+  $("#cap").textContent=LBL[curM]+" · treeningülekanne, mitte päris seis";sc=[0,0];$("#score").textContent="0 : 0";seed()}
+function seed(){D=[];for(var t=0;t<2;t++)for(var k=0;k<5;k++)D.push({x:t?Wd-140-k*44:140+k*44,y:Hd/2+(k-2)*70,vx:0,vy:0,t:t,hx:t?Wd-200-k*30:200+k*30,hy:Hd/2+(k-2)*80});ball={x:Wd/2,y:Hd/2,vx:0,vy:0}}
+function tick(){
+  D.forEach(function(d){var near=Math.hypot(ball.x-d.x,ball.y-d.y)<190,tx=near?ball.x:d.hx,ty2=near?ball.y:d.hy;
+    d.vx=(d.vx+(tx-d.x)*.004+(Math.random()-.5)*.5)*.95;d.vy=(d.vy+(ty2-d.y)*.004+(Math.random()-.5)*.5)*.95;d.x+=d.vx;d.y+=d.vy;
+    if(Math.hypot(ball.x-d.x,ball.y-d.y)<22){var gx=d.t?50:Wd-50,a=Math.atan2(Hd/2-ball.y+(Math.random()-.5)*60,gx-ball.x);ball.vx=Math.cos(a)*(3+Math.random()*3);ball.vy=Math.sin(a)*(3+Math.random()*3)}});
+  ball.x+=ball.vx;ball.y+=ball.vy;ball.vx*=.985;ball.vy*=.985;
+  if(ball.y<8||ball.y>Hd-8)ball.vy*=-1;if(ball.x<8||ball.x>Wd-8)ball.vx*=-1;
+  [[50,1],[Wd-50,0]].forEach(function(g){if(Math.hypot(ball.x-g[0],ball.y-Hd/2)<30){sc[g[1]]++;$("#score").textContent=sc[0]+" : "+sc[1];flash=24;ball={x:Wd/2,y:Hd/2,vx:0,vy:0}}});
+}
+function draw(){
+  cx.clearRect(0,0,Wd,Hd);cx.strokeStyle="rgba(57,255,106,.08)";cx.lineWidth=2;
+  for(var x=0;x<=Wd;x+=56){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,Hd);cx.stroke()}
+  for(var y=0;y<=Hd;y+=56){cx.beginPath();cx.moveTo(0,y);cx.lineTo(Wd,y);cx.stroke()}
+  cx.shadowColor="#39ff6a";cx.shadowBlur=14;cx.strokeStyle="#39ff6a";cx.lineWidth=6;[50,Wd-50].forEach(function(gx){cx.beginPath();cx.arc(gx,Hd/2,30,0,7);cx.stroke()});cx.shadowBlur=0;
+  if(flash>0){cx.fillStyle="rgba(57,255,106,"+(flash/70)+")";cx.fillRect(0,0,Wd,Hd);flash--}
+  D.forEach(function(d){cx.beginPath();cx.arc(d.x,d.y,15,0,7);cx.lineWidth=2;cx.strokeStyle=d.t?"#e6f5ec":"#7dffa8";cx.stroke();cx.beginPath();cx.arc(d.x,d.y,7,0,7);cx.fillStyle=d.t?"#e6f5ec":"#39ff6a";cx.fill()});
+  cx.beginPath();cx.arc(ball.x,ball.y,8,0,7);cx.lineWidth=3;cx.strokeStyle="#fff";cx.stroke();
+}
+function fl(){tick();draw();raf=requestAnimationFrame(fl)}
+new IntersectionObserver(function(en){if(en[0].isIntersecting){if(!raf)fl()}else{cancelAnimationFrame(raf);raf=0}}).observe(cv);
+paint();pick();route();
+
+/* registration: shared list when the page can write, else this device */
+var DB=null;
+try{if(window.claude&&claude.use)claude.use("db").then(function(d){DB=d}).catch(function(){})}catch(e){}
+$("#reg").addEventListener("submit",function(ev){
+  ev.preventDefault();var f=ev.target,o={team:f.team.value.trim(),city:f.city.value.trim(),captain:f.captain.value.trim(),email:f.email.value.trim(),pilots:f.pilots.value,drones:f.drones.value,at:Date.now()},m=$("#msg");m.textContent="Saadan…";
+  function local(){try{var a=JSON.parse(localStorage.getItem("oc-entries")||"[]");a.push(o);localStorage.setItem("oc-entries",JSON.stringify(a))}catch(e){}}
+  function done(s){m.textContent=s?(o.team+" on osalejate nimekirjas."):(o.team+" on salvestatud ainult sellesse seadmesse, osalejate nimekirjani ei jõutud.");if(s)f.reset()}
+  if(DB){DB.doc("teams/t"+o.at+Math.floor(Math.random()*1e4)).set(o).then(function(){done(true)}).catch(function(){local();done(false)})}else{local();done(false)}
+});
+})();
+</script>
+</body>
+</html>
