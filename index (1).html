@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<title>Laua Cup — robotijalgpall</title>
+<meta name="claude:search" content="Robotijalgpalli turniiri veebileht, mis põhineb CyberBrick SoccerBot laua-robotitel. Avalehel prindib kerimine roboti kiht kihi haaval nagu 3D-printer. Eraldi lehed: treeningülekanne, kaheteistkümne meeskonna tabel (neli parimat alustavad veerandfinaalist), kus võitjad prinditakse oma filamendivärviga, ja registreerimisvorm.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--mat:#0f3d30;--mat2:#0a2b22;--ink:#eef3e8;--mute:#9db8a8;--or:#ff6a13;--yel:#ffd21f;--plate:#17191a;--ease:cubic-bezier(.16,1,.3,1);box-sizing:border-box;color-scheme:dark}
+html,body{background:var(--mat);overflow-x:clip}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 16px/1.55 Rubik,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px);
+ background-image:linear-gradient(rgba(238,243,232,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(238,243,232,.13) 1px,transparent 1px),linear-gradient(rgba(238,243,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(238,243,232,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.dsp{font-family:"Rubik Mono One",Impact,sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.mono{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+/* printed letters: flat filament with layer lines and a hard thickness edge */
+.ink{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3.2px),linear-gradient(var(--or),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #7a2a00)}
+a{color:inherit}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) clamp(14px,4vw,44px) 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(var(--mat) 35%,transparent)}
+.nav>a{font-size:18px;color:var(--or);text-decoration:none}
+.nav div{display:flex;gap:6px;align-items:center}
+.nav div a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500}
+.nav div a:hover{background:var(--mat2)}
+.nav div a[aria-current]{box-shadow:inset 0 -3px 0 var(--or)}
+.nav div a.cta{background:var(--or);color:#1b0a00}
+.view{display:none}.view.on{display:block}
+.stage{position:relative}.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#ttl{position:absolute;z-index:1;left:clamp(14px,3.5vw,44px);top:clamp(80px,13vh,130px);margin:0;font-size:clamp(70px,17vw,300px);will-change:transform,opacity}
+.bot{position:absolute;z-index:2;right:clamp(-30px,1vw,20px);bottom:clamp(30px,8vh,80px);width:min(96vw,980px);height:auto;overflow:visible}
+.sub{position:absolute;z-index:3;left:clamp(14px,3.5vw,44px);bottom:clamp(24px,6vh,60px);max-width:27ch;margin:0;font-size:18px;text-shadow:0 1px 10px var(--mat2)}
+.read{position:absolute;z-index:3;right:clamp(14px,4vw,44px);top:calc(100svh - 54px);color:var(--mute)}
+.read b{color:var(--or);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:500 16px Rubik,sans-serif;padding:13px 24px;border:0;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;color:#1b0a00;background:var(--or);box-shadow:0 4px 0 #7a2a00}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a2a00}
+section.s{padding:clamp(100px,14vw,150px) clamp(14px,4vw,44px) clamp(48px,8vw,90px);min-height:100svh}
+.s h2,.rb h2{margin:0;font-size:clamp(40px,8vw,104px)}
+.lead{max-width:58ch;color:var(--mute);margin:16px 0 30px;font-size:17px}
+.rb{padding:clamp(70px,10vw,120px) clamp(14px,4vw,44px);background:var(--mat2)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.facts div{padding:18px 0 0;border-top:3px solid var(--or)}
+.facts h3{margin:0 0 6px;font-size:15px;color:var(--or)}.facts p{margin:0;color:var(--ink)}
+.rb .src{display:inline-block;margin-top:24px;color:var(--mute);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:clamp(50px,8vw,90px) clamp(14px,4vw,44px)}
+.card{position:relative;display:block;text-decoration:none;padding:26px;border-radius:10px;background:var(--plate);min-height:210px;margin-top:8px;transition:transform .5s var(--ease)}
+.card::before{content:"";position:absolute;left:16px;right:16px;top:-8px;height:8px;background:radial-gradient(circle at 12px 8px,var(--or) 7px,transparent 7.5px) 0 0/28px 8px repeat-x}
+.card:hover{transform:translateY(-6px)}
+.card h3{margin:44px 0 8px;font-size:34px}.card p{margin:0;color:var(--mute)}
+.stagebox{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px;align-items:start}
+.screen{background:var(--plate);border-radius:10px;padding:10px}
+.screen canvas{width:100%;height:auto;display:block;border-radius:6px;background:#0c3328}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 6px 12px}
+.bar b{font-size:clamp(14px,2.2vw,24px)}
+.bar .sc{font-size:clamp(30px,5vw,54px);color:var(--or)}
+.cap{margin:8px 6px 2px;color:var(--mute);font-size:13px}
+.ml-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto}
+.ml-list button{font:500 14px Rubik,sans-serif;text-align:left;padding:9px 12px;border:0;border-radius:8px;background:var(--plate);color:var(--ink);cursor:pointer;flex:none}
+.ml-list button small{display:block;font-weight:400;color:var(--mute)}
+.ml-list button[aria-pressed=true]{background:var(--or);color:#1b0a00}.ml-list button[aria-pressed=true] small{color:#4a1f00}
+#tab{background:var(--mat2)}
+.scroll{overflow-x:auto;padding:6px 4px 18px}
+.tree{display:flex;min-width:max-content}
+.node{display:flex;align-items:center}
+.kids{display:flex;flex-direction:column;padding-right:30px;position:relative}
+.kids>.node{position:relative;padding:10px 0}
+.kids>.node::after{content:"";position:absolute;right:-15px;top:50%;width:15px;border-top:4px solid var(--mute)}
+.kids::after{content:"";position:absolute;right:15px;top:25%;bottom:25%;border-left:4px solid var(--mute)}
+.kids::before{content:"";position:absolute;right:0;top:50%;width:15px;border-top:4px solid var(--mute)}
+.kids.one::after,.kids.one::before{display:none}
+.kids.one>.node::after{right:-30px;width:30px}
+.match{width:230px}
+.ml{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--mute);margin:0 0 2px 2px;text-transform:uppercase}
+/* a slot is an unprinted outline; the winner gets printed bottom-up in its filament, the loser stalls early */
+.tm{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;width:100%;height:44px;margin:4px 0;padding:0 12px;text-align:left;font:500 15px Rubik,sans-serif;color:var(--ink);border:2px dashed rgba(238,243,232,.28);border-radius:8px;cursor:pointer;overflow:hidden;white-space:nowrap;background:transparent}
+.tm i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.tm::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3.2px),linear-gradient(var(--c),var(--c));transition:height .9s steps(14)}
+.tm.won{border-style:solid;border-color:rgba(0,0,0,.35);color:var(--t)}.tm.won::before{height:100%}
+.tm.lost{opacity:.6;text-decoration:line-through}.tm.lost::before{height:26%;opacity:.55}
+.tm:disabled{cursor:default}.tm:disabled:not(.won):not(.lost){opacity:.5}
+.tm span{overflow:hidden;text-overflow:ellipsis}
+.bronze{margin-top:26px;display:flex;justify-content:flex-end}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--mute);font-size:14px}
+.champ{margin:14px 0 18px;font-size:clamp(22px,4vw,48px);min-height:1em}
+.tools button{font:500 14px Rubik;border:0;background:var(--plate);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+label,.lb{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+input,select{width:100%;height:48px;margin-top:6px;padding:0 14px;font:400 16px Rubik,sans-serif;color:var(--ink);background:var(--plate);border:0;border-radius:8px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sw label{position:relative;margin:0}.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{display:block;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--mat),0 0 0 4px transparent}
+.sw input:checked+span{box-shadow:0 0 0 2px var(--mat),0 0 0 5px var(--ink)}.sw input:focus-visible+span{box-shadow:0 0 0 2px var(--mat),0 0 0 5px var(--yel)}
+.full{grid-column:1/-1}
+.note{margin:18px 0 0;max-width:60ch;color:var(--mute);font-size:14px}
+#msg{min-height:1.5em;margin:14px 0 0;max-width:720px}
+footer{padding:26px clamp(14px,4vw,44px);background:#071d17;color:var(--mute);font-size:14px}
+footer a{color:var(--ink)}
+.js .rv{opacity:0;transform:translateY(26px)}.js .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media(max-width:760px){.stagebox,.cards,.facts{grid-template-columns:1fr}.ml-list{flex-direction:row;flex-wrap:wrap;max-height:230px}.ml-list button{flex:1 1 40%}form{grid-template-columns:1fr}.match{width:200px}.nav div a{padding:8px 7px}.sub{bottom:auto;top:calc(100svh - 150px)}.read{display:none}.bot{bottom:150px}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.tm::before{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="dsp" href="#avaleht">Laua Cup</a>
+ <div><a href="#vaata" data-r="vaata">Vaata</a><a href="#tabel" data-r="tabel">Tabel</a><a class="cta" href="#registreeru" data-r="registreeru">Registreeru</a></div></nav>
+
+<main>
+<div class="view" data-v="avaleht">
+  <section class="stage" id="hero" style="height:300svh"><div class="pin">
+    <h1 id="ttl" class="dsp ink">Laua<br>Cup</h1>
+    <svg class="bot" id="bot" viewBox="0 0 400 260" role="img" aria-label="Roomikutega jalgpalliroboti külgvaade, mis prinditakse kiht kihi haaval">
+      <defs>
+        <pattern id="ll" width="4" height="3.2" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="rgba(0,0,0,.3)"/></pattern>
+        <g id="sh">
+          <rect x="50" y="170" width="290" height="80" rx="40" fill="#17191a"/>
+          <rect x="84" y="122" width="222" height="50" rx="8" fill="#c9cbc8"/>
+          <rect x="84" y="168" width="222" height="22" rx="4" fill="#3a3d3f"/>
+          <rect x="62" y="98" width="36" height="42" rx="6" fill="#17191a"/>
+          <rect x="104" y="50" width="146" height="78" rx="12" fill="#ff6a13"/>
+          <circle cx="172" cy="88" r="22" fill="#ff8a3d"/>
+          <rect x="252" y="100" width="10" height="92" rx="4" fill="#ff6a13"/>
+          <rect x="252" y="184" width="100" height="12" rx="5" fill="#ff6a13"/>
+          <rect x="340" y="166" width="11" height="48" rx="4" fill="#ff6a13"/>
+          <circle cx="91" cy="210" r="26" fill="#ff6a13"/><circle cx="299" cy="210" r="26" fill="#ff6a13"/>
+        </g>
+        <mask id="am" style="mask-type:alpha"><use href="#sh"/></mask>
+        <clipPath id="rev"><rect id="rr" x="-30" y="260" width="460" height="0"/></clipPath>
+      </defs>
+      <g clip-path="url(#rev)"><use href="#sh"/><rect width="400" height="260" fill="url(#ll)" mask="url(#am)"/>
+        <g id="hubs"><g class="hb" data-x="91"><circle cx="91" cy="210" r="18" fill="#ff8a3d"/><rect x="88" y="194" width="6" height="32" fill="#17191a"/><rect x="75" y="207" width="32" height="6" fill="#17191a"/></g>
+        <g class="hb" data-x="299"><circle cx="299" cy="210" r="18" fill="#ff8a3d"/><rect x="296" y="194" width="6" height="32" fill="#17191a"/><rect x="283" y="207" width="32" height="6" fill="#17191a"/></g></g></g>
+      <g id="nz" opacity="0"><rect x="-30" y="-1" width="460" height="2" fill="#ffd21f" opacity=".6"/><path d="M-11-30h22v16l-7 14h-8l-7-14z" fill="#eef3e8"/></g>
+    </svg>
+    <p class="sub">Robotijalgpall laua peal. Kaks printitud robotit, üks pall, värav kummaski otsas.</p>
+    <div class="read mono">Kiht <b id="ly">0000</b> / 0480</div>
+  </div></section>
+
+  <section class="rb">
+    <h2 class="dsp ink rv">Robot</h2>
+    <p class="lead rv">Mängime CyberBrick SoccerBotiga: lauale mahtuv RC-robot, mille osad prinditakse 3D-printeris ja klõpsatakse kokku. Mootorid on tugevad ja juhtimine sujuv, nii et pall läheb sinna, kuhu pilootki tahtis.</p>
+    <div class="facts">
+      <div class="rv"><h3 class="mono">Juhtimine</h3><p>Kaks paigutust: gaas vasakul ja rool paremal, või tankirežiim.</p></div>
+      <div class="rv"><h3 class="mono">Turbo</h3><p>Turborežiim annab löögile lisajõudu. Erilööke ja mängureegleid saab roboti programmis ise kirjutada.</p></div>
+      <div class="rv"><h3 class="mono">Oma robot</h3><p>Robotit saab kiiremaks või tugevamaks ehitada ja kleebistega kaunistada. Iga meeskond valib endale filamendivärvi.</p></div>
+    </div>
+    <a class="src" href="https://makerworld.com/en/models/1395987-cyberbrick-official-soccerbot" target="_blank" rel="noopener">Mudel MakerWorldis: CyberBrick Official SoccerBot →</a>
+  </section>
+
+  <div class="cards">
+    <a class="card rv" href="#vaata"><span class="mono" style="color:var(--or)">01</span><h3 class="dsp">Vaata</h3><p>Väljak ülalt ja mängude loend.</p></a>
+    <a class="card rv" href="#tabel"><span class="mono" style="color:var(--or)">02</span><h3 class="dsp">Tabel</h3><p>Kaksteist meeskonda, neli saavad esimese ringi vabaks.</p></a>
+    <a class="card rv" href="#registreeru"><span class="mono" style="color:var(--or)">03</span><h3 class="dsp">Registreeru</h3><p>Üks vorm meeskonna kohta.</p></a>
+  </div>
+</div>
+
+<div class="view" data-v="vaata"><section class="s">
+  <h2 class="dsp ink rv">Vaata</h2>
+  <p class="lead rv">Vali loendist mäng. Treeningülekanne kordub, kuni otseülekanne üles pannakse.</p>
+  <div class="stagebox rv">
+    <div class="screen">
+      <div class="bar"><b class="dsp" id="nA">—</b><span class="dsp sc" id="score">0 : 0</span><b class="dsp" id="nB" style="text-align:right">—</b></div>
+      <canvas id="field" width="900" height="460" aria-label="Robotijalgpalli väljak ülalt vaadatuna"></canvas>
+      <p class="cap" id="cap">Treeningülekanne</p>
+    </div>
+    <div class="ml-list" id="mlist" role="group" aria-label="Mängud"></div>
+  </div>
+</section></div>
+
+<div class="view" data-v="tabel"><section class="s" id="tab">
+  <h2 class="dsp ink rv">Tabel</h2>
+  <p class="lead rv">Kaksteist meeskonda, kaotaja langeb välja. Neli parimat paigutatud meeskonda alustavad alles veerandfinaalist, ülejäänud kaheksa mängivad selleks esimeses ringis. Poolfinaalide kaotajad sõidavad veel ühe korra kolmanda koha pärast. Puuduta meeskonda, et teda võitjaks kuulutada: võitja prinditakse oma värviga, kaotaja jääb pooleli.</p>
+  <p class="champ dsp" id="champ"></p>
+  <div class="scroll"><div class="tree" id="tree"></div><div class="bronze"><div class="match" data-id="b"></div></div></div>
+  <div class="tools"><button id="reset" type="button">Tühjenda tulemused</button><span>Meeskondade nimed on kohatäited, number nime ees on paigutus.</span></div>
+</section></div>
+
+<div class="view" data-v="registreeru"><section class="s">
+  <h2 class="dsp ink rv">Registreeru</h2>
+  <p class="lead rv">Üks vorm meeskonna kohta. Vali robotile filamendivärv, mille järgi sind tabelis tuntakse.</p>
+  <form id="reg" class="rv">
+    <label>Meeskonna nimi<input name="team" required maxlength="40" autocomplete="organization"></label>
+    <label>Linn<input name="city" required maxlength="40" autocomplete="address-level2"></label>
+    <label>Kapten<input name="captain" required maxlength="50" autocomplete="name"></label>
+    <label>E-post<input name="email" type="email" required maxlength="80" autocomplete="email"></label>
+    <label>Kas robot on olemas?<select name="bot"><option>Jah, prinditud ja kokku pandud</option><option>Prindime ise</option><option>Vajame laenurobotit</option></select></label>
+    <label>Juhtimine<select name="ctrl"><option>Gaas vasakul, rool paremal</option><option>Tankirežiim</option><option>Pole veel valinud</option></select></label>
+    <div class="full"><span class="lb" id="cl">Filamendivärv</span><div class="sw" id="sw" role="radiogroup" aria-labelledby="cl"></div></div>
+    <div class="full"><button class="btn" type="submit">Saada registreerumine</button></div>
+  </form>
+  <p id="msg" role="status"></p>
+  <p class="note">Robotid ei sobi alla 13-aastastele. Alaealine mängib täiskasvanu järelevalve all.</p>
+</section></div>
+</main>
+<footer>Laua Cup · robotijalgpall · Robot: <a href="https://makerworld.com/en/models/1395987-cyberbrick-official-soccerbot" target="_blank" rel="noopener">CyberBrick Official SoccerBot</a>, litsents CC BY-NC-SA 4.0</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+document.documentElement.className+=" js";
+var clamp=function(v,a,b){return Math.min(b==null?1:b,Math.max(a==null?0:a,v))},range=function(v,a,b){return clamp((v-a)/(b-a))};
+var lenis=null,subs=[],reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(window.Lenis&&!reduced){try{lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:.9})}catch(e){}}
+(function loop(t){if(lenis)lenis.raf(t);subs.forEach(function(f){f()});requestAnimationFrame(loop)})(0);
+function drive(sec,fn){var last=-1;subs.push(function(){if(!sec.offsetParent)return;var r=sec.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
+  var p=clamp(-r.top/Math.max(1,r.height-vh));if(Math.abs(p-last)<.00005)return;last=p;fn(p)})}
+
+var TITLES={avaleht:"Laua Cup — robotijalgpall",vaata:"Vaata · Laua Cup",tabel:"Tabel · Laua Cup",registreeru:"Registreeru · Laua Cup"};
+function route(){
+  var h=location.hash.slice(1);if(!TITLES[h])h="avaleht";
+  $$(".view").forEach(function(v){v.classList.toggle("on",v.dataset.v===h)});
+  $$("[data-r]").forEach(function(a){if(a.dataset.r===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.title=TITLES[h];if(lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0);setTimeout(reveal,30);
+}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+function reveal(){$$(".rv:not(.in)").forEach(function(el){if(el.offsetParent)io.observe(el)})}
+addEventListener("hashchange",route);
+
+/* the one scroll moment: the robot is printed from the plate up, then its wheels turn */
+var rr=$("#rr"),nz=$("#nz"),ly=$("#ly"),ttl=$("#ttl"),hb=[].slice.call($$(".hb")),lastL=-1;
+drive($("#hero"),function(p){
+  var pr=range(p,.03,.8),h=pr*262,n=Math.round(pr*480);
+  rr.setAttribute("y",260-h);rr.setAttribute("height",h);
+  var x=200+Math.sin(pr*70)*170;nz.setAttribute("transform","translate("+x+" "+(260-h)+")");nz.setAttribute("opacity",pr>0&&pr<1?"1":"0");
+  if(n!==lastL){lastL=n;ly.textContent=("000"+n).slice(-4)}
+  var a=range(p,.8,1)*540;hb.forEach(function(g){g.setAttribute("transform","rotate("+a+" "+g.dataset.x+" 210)")});
+  var o=range(p,.82,1);ttl.style.opacity=String(1-o*.85);ttl.style.transform="translate3d(0,"+(-o*6)+"vh,0)";
+});
+
+/* teams: seeds 1–4 skip round one; each team has a filament colour */
+var COL=[["Oranž","#ff6a13"],["Kollane","#ffd21f"],["Punane","#e3262e"],["Taevasinine","#2fa8ff"],["Valge","#f4f1e6"],["Roosa","#ff5fa8"],["Laimiroheline","#b6f03a"],["Violetne","#8a5cf6"],["Türkiis","#12c4b0"],["Hall","#9aa0a6"],["Kuldne","#d9a441"],["Sinine","#2650ff"]];
+var T=["Tuulevaip","Rootorirebased","Puurilinnud","Ringilend","Kõrgvõrk","Udulennuk","Propellerikari","Pallivaht","Tiivajalg","Lendlaev","Õhukaru","Kuuluvaim"];
+function hexOf(t){var i=T.indexOf(t);return i<0?null:COL[i][1]}
+function txt(h){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return(.299*r+.587*g+.114*b)>140?"#10130f":"#fff"}
+var SRC={r1:[T[7],T[8]],r2:[T[4],T[11]],r3:[T[5],T[10]],r4:[T[6],T[9]],q1:[T[0],"w:r1"],q2:[T[3],"w:r2"],q3:[T[2],"w:r3"],q4:[T[1],"w:r4"],s1:["w:q1","w:q2"],s2:["w:q3","w:q4"],f:["w:s1","w:s2"],b:["l:s1","l:s2"]};
+var CH={f:["s1","s2"],s1:["q1","q2"],s2:["q3","q4"],q1:["r1"],q2:["r2"],q3:["r3"],q4:["r4"]};
+var LBL={r1:"Esimene ring 1",r2:"Esimene ring 2",r3:"Esimene ring 3",r4:"Esimene ring 4",q1:"Veerandfinaal 1",q2:"Veerandfinaal 2",q3:"Veerandfinaal 3",q4:"Veerandfinaal 4",s1:"Poolfinaal 1",s2:"Poolfinaal 2",f:"Finaal",b:"Kolmas koht"};
+var W={};
+function res(r){if(r.charAt(1)!==":")return r;var p=r.split(":"),pr=pair(p[1]),w=win(p[1]);if(!w)return null;return p[0]==="w"?w:(w===pr[0]?pr[1]:pr[0])}
+function pair(id){return SRC[id].map(res)}
+function win(id){var p=pair(id),w=W[id];return(w&&(w===p[0]||w===p[1]))?w:null}
+function nodeHTML(id){var k=CH[id];return '<div class="node">'+(k?'<div class="kids'+(k.length<2?' one':'')+'">'+k.map(nodeHTML).join('')+'</div>':'')+'<div class="match" data-id="'+id+'"></div></div>'}
+$("#tree").innerHTML=nodeHTML("f");
+function paint(){
+  $$(".match").forEach(function(el){
+    var id=el.dataset.id,p=pair(id),w=win(id);el.textContent="";
+    var l=document.createElement("span");l.className="ml";l.textContent=LBL[id];el.appendChild(l);
+    p.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="tm"+(w?(t===w?" won":" lost"):"");b.disabled=!p[0]||!p[1];
+      var hx=hexOf(t)||"#555";b.style.setProperty("--c",hx);b.style.setProperty("--t",txt(hx));
+      if(t){var d=document.createElement("i");b.appendChild(d)}
+      var s=document.createElement("span");s.textContent=t?((T.indexOf(t)+1)+". "+t):"Ootel";b.appendChild(s);
+      b.onclick=function(){W[id]=(W[id]===t)?null:t;paint()};el.appendChild(b)});
+  });
+  var c=win("f"),th=win("b"),e=$("#champ");e.textContent=c?("Võitja: "+c+(th?" · Kolmas: "+th:"")):"";e.className="champ dsp"+(c?" ink":"");
+  list();
+}
+$("#reset").onclick=function(){W={};paint()};
+
+/* watch: match list + practice feed with the two teams' colours */
+var curM="r1",ml=$("#mlist");
+function list(){
+  ml.textContent="";
+  ["r1","r2","r3","r4","q1","q2","q3","q4","s1","s2","b","f"].forEach(function(id){
+    var p=pair(id),b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",id===curM);
+    b.textContent=LBL[id];var s=document.createElement("small");s.textContent=(p[0]||"Selgub")+" – "+(p[1]||"Selgub");b.appendChild(s);
+    b.onclick=function(){curM=id;list();pick()};ml.appendChild(b)});
+}
+var cv=$("#field"),cx=cv.getContext("2d"),Wd=900,Hd=460,D=[],ball,sc=[0,0],flash=0,raf,tc=["#ff6a13","#f4f1e6"];
+function pick(){var p=pair(curM);$("#nA").textContent=p[0]||"Selgub";$("#nB").textContent=p[1]||"Selgub";
+  tc=[hexOf(p[0])||"#ff6a13",hexOf(p[1])||"#f4f1e6"];
+  $("#cap").textContent=LBL[curM]+" · treeningülekanne, mitte päris seis";sc=[0,0];$("#score").textContent="0 : 0";seed()}
+function seed(){D=[];for(var t=0;t<2;t++)for(var k=0;k<2;k++)D.push({x:t?Wd-160-k*80:160+k*80,y:Hd/2+(k?70:-70),vx:0,vy:0,a:t?Math.PI:0,t:t,hx:t?Wd-200-k*140:200+k*140,hy:Hd/2+(k?90:-90)});ball={x:Wd/2,y:Hd/2,vx:0,vy:0}}
+function tick(){
+  D.forEach(function(d){var near=Math.hypot(ball.x-d.x,ball.y-d.y)<230,tx=near?ball.x:d.hx,ty=near?ball.y:d.hy;
+    d.vx=(d.vx+(tx-d.x)*.005+(Math.random()-.5)*.4)*.94;d.vy=(d.vy+(ty-d.y)*.005+(Math.random()-.5)*.4)*.94;d.x+=d.vx;d.y+=d.vy;
+    if(Math.hypot(d.vx,d.vy)>.4){var g=Math.atan2(d.vy,d.vx),df=Math.atan2(Math.sin(g-d.a),Math.cos(g-d.a));d.a+=df*.15}
+    if(Math.hypot(ball.x-d.x,ball.y-d.y)<26){var gx=d.t?20:Wd-20,a=Math.atan2(Hd/2-ball.y+(Math.random()-.5)*70,gx-ball.x);ball.vx=Math.cos(a)*(3.5+Math.random()*3);ball.vy=Math.sin(a)*(3.5+Math.random()*3)}});
+  ball.x+=ball.vx;ball.y+=ball.vy;ball.vx*=.985;ball.vy*=.985;
+  if(ball.y<26||ball.y>Hd-26)ball.vy*=-1;
+  if(ball.x<26||ball.x>Wd-26){if(Math.abs(ball.y-Hd/2)<55){var s=ball.x<26?1:0;sc[s]++;$("#score").textContent=sc[0]+" : "+sc[1];flash=24;ball={x:Wd/2,y:Hd/2,vx:0,vy:0}}else ball.vx*=-1}
+}
+function draw(){
+  cx.clearRect(0,0,Wd,Hd);cx.strokeStyle="rgba(238,243,232,.5)";cx.lineWidth=3;cx.strokeRect(16,16,Wd-32,Hd-32);
+  cx.beginPath();cx.moveTo(Wd/2,16);cx.lineTo(Wd/2,Hd-16);cx.stroke();cx.beginPath();cx.arc(Wd/2,Hd/2,60,0,7);cx.stroke();
+  cx.fillStyle="#ffd21f";cx.fillRect(10,Hd/2-55,12,110);cx.fillRect(Wd-22,Hd/2-55,12,110);
+  if(flash>0){cx.fillStyle="rgba(255,106,19,"+(flash/80)+")";cx.fillRect(0,0,Wd,Hd);flash--}
+  D.forEach(function(d){cx.save();cx.translate(d.x,d.y);cx.rotate(d.a);
+    cx.fillStyle="#17191a";cx.fillRect(-12,-21,24,8);cx.fillRect(-12,13,24,8);
+    cx.fillStyle=tc[d.t];cx.beginPath();cx.roundRect?cx.roundRect(-18,-14,36,28,5):cx.rect(-18,-14,36,28);cx.fill();
+    cx.fillStyle="#f4f1e6";cx.fillRect(18,-9,7,18);cx.restore()});
+  cx.beginPath();for(var i=0;i<7;i++){var q=i/7*6.283+ball.x*.05,rd=i%2?9:11;cx[i?"lineTo":"moveTo"](ball.x+Math.cos(q)*rd,ball.y+Math.sin(q)*rd)}cx.closePath();cx.fillStyle="#ffc21f";cx.fill();cx.lineWidth=2;cx.strokeStyle="#17191a";cx.stroke();
+}
+function fl(){tick();draw();raf=requestAnimationFrame(fl)}
+new IntersectionObserver(function(en){if(en[0].isIntersecting){if(!raf)fl()}else{cancelAnimationFrame(raf);raf=0}}).observe(cv);
+
+/* registration colour swatches */
+var sw=$("#sw");COL.forEach(function(c,i){var l=document.createElement("label"),r=document.createElement("input"),s=document.createElement("span");
+  r.type="radio";r.name="color";r.value=c[0];r.required=true;r.setAttribute("aria-label",c[0]);l.title=c[0];s.style.setProperty("--c",c[1]);l.appendChild(r);l.appendChild(s);sw.appendChild(l)});
+paint();pick();route();
+
+/* registration: claude.ai shared list if present, else FORM_ENDPOINT, else this device only.
+   GitHub Pages: paste a form address (e.g. Formspree) between the quotes below. */
+var FORM_ENDPOINT="",DB=null;
+try{if(window.claude&&claude.use)claude.use("db").then(function(d){DB=d}).catch(function(){})}catch(e){}
+$("#reg").addEventListener("submit",function(ev){
+  ev.preventDefault();var f=ev.target,o={team:f.team.value.trim(),city:f.city.value.trim(),captain:f.captain.value.trim(),email:f.email.value.trim(),bot:f.bot.value,ctrl:f.ctrl.value,color:f.color.value,at:Date.now()},m=$("#msg");m.textContent="Saadan…";
+  function local(){try{var a=JSON.parse(localStorage.getItem("lc-entries")||"[]");a.push(o);localStorage.setItem("lc-entries",JSON.stringify(a))}catch(e){}}
+  function done(s){m.textContent=s?(o.team+" on osalejate nimekirjas."):(o.team+" on salvestatud ainult sellesse seadmesse, osalejate nimekirjani ei jõutud.");if(s)f.reset()}
+  if(DB){DB.doc("teams/t"+o.at+Math.floor(Math.random()*1e4)).set(o).then(function(){done(true)}).catch(function(){local();done(false)})}
+  else if(FORM_ENDPOINT){fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;done(true)}).catch(function(){local();done(false)})}
+  else{local();done(false)}
+});
+})();
+</script>
+</body>
+</html>
